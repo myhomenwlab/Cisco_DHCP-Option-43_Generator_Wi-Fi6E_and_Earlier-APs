@@ -116,6 +116,8 @@
 </div>
 
 <script>
+let copyValue = '';
+
 function isValidIPv4(ip) {
   const regex = /^(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(\.(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){3}$/;
   return regex.test(ip);
@@ -182,6 +184,7 @@ function run() {
   }
 
   const result = generateOption43(validIPs);
+  copyValue = result.raw;
 
   const classes = ['c-wlc1','c-wlc2','c-wlc3'];
   let coloredValue = '';
@@ -194,10 +197,9 @@ function run() {
 }
 
 function copyResult() {
-  const text = document.getElementById('output').innerText;
-  if (!text) return;
+  if (!copyValue) return;
 
-  navigator.clipboard.writeText(text).then(() => {
+  navigator.clipboard.writeText(copyValue).then(() => {
     const msg = document.getElementById('copyMsg');
     msg.innerText = 'Copied!';
     setTimeout(() => {
